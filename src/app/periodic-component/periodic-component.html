@@ -1,0 +1,43 @@
+<!--
+/*
+* File: periodic-component.html
+* Author: Erős István
+* Copyright: 2026, Erős István
+* Group: Szoft II-N
+* Date: 2026-11-30
+* Github: https://github.com/erosistvan/
+* Licenc: MIT
+*/
+-->
+
+<h2>Kémiai elemek</h2>
+
+<table class="table table-striped table-info">
+    <thead>
+        <tr>
+            <th>Név</th>
+            <th>Vegyjel</th>
+            <th>Rendszám</th>
+            <th>Atomtömeg</th>
+            <th>Fizikai állapot (szobahőmérsékleten)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for(element of periodicList(); track element.rendszam) {
+            <tr>
+                <td>
+                    {{ element.nev }}
+                    @if(element.rendszam < 5) {
+                        <span class="badge text-bg-info">Könnyű elem</span>
+                    }
+                </td>
+                <td>{{ element.vegyjel }}</td>
+                <td>{{ element.rendszam }}</td>
+                <td>{{ element.atomtomeg }}</td>
+                <td>{{ element.allapot }}</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+Gáz állapotú elemek: {{ szurGazallapotuElemek().length }}
